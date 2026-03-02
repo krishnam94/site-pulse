@@ -1,0 +1,8 @@
+{
+  "buildCommand": "cd gaussian-splat-character-controller && npm install && npm run build",
+  "outputDirectory": "gaussian-splat-character-controller/dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" }
+  ]
+}

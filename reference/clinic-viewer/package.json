@@ -1,0 +1,20 @@
+{
+  "name": "mobile-clinic-site-planner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.178.0",
+    "@sparkjsdev/spark": "^0.1.10",
+    "lil-gui": "^0.19.0",
+    "@dimforge/rapier3d-compat": "^0.12.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
