@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Clinic Site Planner</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen">
+        <div class="landing-content">
+            <div class="landing-header">
+                <h1>Mobile Clinic Site Planner</h1>
+                <p class="subtitle">WHO-Compliant Field Clinic Assessment Tool</p>
+            </div>
+
+            <div class="how-it-works">
+                <div class="step"><span class="step-num">1</span><span>Upload Photo</span></div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step"><span class="step-num">2</span><span>Generate 3D</span></div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step"><span class="step-num">3</span><span>Walk Through</span></div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step"><span class="step-num">4</span><span>AI Assessment</span></div>
+                <div class="step-arrow">&rarr;</div>
+                <div class="step"><span class="step-num">5</span><span>Verdict</span></div>
+            </div>
+
+            <div class="standards-badge">
+                Assessed against WHO EMT, MSF, Sphere, and iHFG standards
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h2>Generate New Site from Photos</h2>
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="image-input" accept="image/*" multiple hidden>
+                    <div class="upload-prompt">
+                        <span class="upload-icon">&#128247;</span>
+                        <p>Drop site photos here or click to upload</p>
+                        <span class="upload-hint">Supports JPG, PNG (max 10MB)</span>
+                    </div>
+                    <div class="upload-preview hidden" id="upload-preview">
+                        <div class="preview-images" id="preview-images"></div>
+                        <div class="clinic-type-selector" id="clinic-type-selector">
+                            <p class="selector-label">Select clinic type:</p>
+                            <div class="clinic-types">
+                                <button class="clinic-type-btn active" data-type="triage">Triage</button>
+                                <button class="clinic-type-btn" data-type="pharmacy">Pharmacy</button>
+                                <button class="clinic-type-btn" data-type="consultation">Consultation</button>
+                                <button class="clinic-type-btn" data-type="vaccination">Vaccination</button>
+                            </div>
+                        </div>
+                        <button class="generate-btn" id="generate-btn">Generate 3D World</button>
+                    </div>
+                </div>
+                <div class="generating-status hidden" id="generating-status">
+                    <div class="spinner"></div>
+                    <p id="generating-text">Generating 3D world from your photos...</p>
+                    <p class="generating-hint">This typically takes 30-60 seconds</p>
+                </div>
+            </div>
+
+            <div class="section-divider">
+                <span>or evaluate pre-generated sites</span>
+            </div>
+
+            <div class="site-selector">
+                <h2>Pre-Generated Demo Sites</h2>
+                <div class="site-cards">
+                    <button class="site-card" data-site="wide">
+                        <div class="site-card-preview approved-preview">
+                            <img src="https://cdn.marble.worldlabs.ai/eb377e14-531c-4bc7-b8c1-5d9cf0ebf826/ce18c10d-0ff9-4783-a8e9-a609b9ca0982_dust_mpi/thumbnail.webp" alt="Village Hall" onerror="this.style.display='none'; this.parentElement.querySelector('.site-icon').style.display='block';">
+                            <span class="site-icon" style="display:none;">&#127979;</span>
+                        </div>
+                        <div class="site-card-info">
+                            <h3>Site A - Village Hall</h3>
+                            <p>Spacious hall with good natural lighting</p>
+                            <span class="compliance-badge passed">WHO Compliant</span>
+                        </div>
+                    </button>
+
+                    <button class="site-card" data-site="narrow">
+                        <div class="site-card-preview rejected-preview">
+                            <img src="https://cdn.marble.worldlabs.ai/e8c17c63-9b7d-437a-bb28-513f468b1104/ddc4c1e5-87a9-438e-a1c2-672de92bfcaf_dust_mpi/thumbnail.webp" alt="Village Classroom" onerror="this.style.display='none'; this.parentElement.querySelector('.site-icon').style.display='block';">
+                            <span class="site-icon" style="display:none;">&#127979;</span>
+                        </div>
+                        <div class="site-card-info">
+                            <h3>Site B - Village Classroom</h3>
+                            <p>Narrow classroom with limited space</p>
+                            <span class="compliance-badge failed">Non-Compliant</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="landing-footer">
+                <p>Click a site to begin 3D walkthrough assessment</p>
+                <p class="controls-hint">Controls: WASD to move | Mouse to look | Shift to run | Space to jump</p>
+                <div class="attribution">
+                    Built with <a href="https://worldlabs.ai" target="_blank">World Labs Marble API</a> + <a href="https://anthropic.com" target="_blank">Claude AI</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Gate Modal -->
+    <div id="email-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h2>Generate 3D World</h2>
+            <p>Enter your email to generate a 3D walkthrough from your photos.</p>
+            <input type="email" id="email-input" placeholder="your@email.com" />
+            <p class="rate-limit-info" id="rate-limit-info"></p>
+            <div class="modal-actions">
+                <button id="email-cancel-btn" class="action-btn secondary">Cancel</button>
+                <button id="email-submit-btn" class="action-btn primary">Generate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loading-text">Loading site...</p>
+        </div>
+    </div>
+
+    <!-- Walkthrough Screen (Full screen 3D) -->
+    <div id="walkthrough-screen" class="hidden">
+        <div id="canvas-container"></div>
+
+        <!-- Click to Start Overlay -->
+        <div id="click-to-start">
+            <div class="click-prompt">
+                <p>Click to Begin Walkthrough</p>
+                <span class="controls-reminder">WASD to move | Mouse to look | Press ESC when done</span>
+            </div>
+        </div>
+
+        <!-- Paused Menu (shown when ESC pressed) -->
+        <div id="paused-menu" class="hidden">
+            <div class="paused-content">
+                <h2 id="current-site-name">Site Name</h2>
+                <p>Walkthrough paused</p>
+                <div class="paused-actions">
+                    <button id="resume-walkthrough-btn" class="action-btn secondary">Resume Walkthrough</button>
+                    <button id="ready-to-assess-btn" class="action-btn primary">Ready to Assess</button>
+                </div>
+                <button id="exit-walkthrough-btn" class="action-btn-link">Exit to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment Screen -->
+    <div id="assessment-screen" class="hidden">
+        <div class="assessment-container">
+            <div class="assessment-header">
+                <h1>WHO Standards Assessment</h1>
+                <p id="assessment-site-name"></p>
+                <p id="assessment-clinic-type" class="clinic-type-label"></p>
+            </div>
+
+            <div id="assessment-loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Running AI assessment against WHO/MSF/Sphere standards...</p>
+            </div>
+
+            <div id="quality-warning" class="hidden">
+                <div class="warning-box">
+                    <h3>Quality Warning</h3>
+                    <p id="quality-warning-text"></p>
+                    <div class="warning-actions">
+                        <button id="proceed-anyway-btn" class="action-btn secondary">Proceed Anyway</button>
+                        <button id="regenerate-btn" class="action-btn primary">Re-generate</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="assessment-results" class="hidden">
+                <div id="source-images-section" class="assessment-images">
+                    <div class="source-images-label">Source Photos:</div>
+                    <div id="source-images-container"></div>
+                </div>
+
+                <!-- Tier 1: Spatial -->
+                <div class="tier-section">
+                    <div class="tier-header tier-spatial">
+                        <span class="tier-badge spatial">SPATIAL</span>
+                        <span class="tier-desc">Visually assessable from 3D walkthrough</span>
+                    </div>
+                    <div id="tier-1-criteria" class="criteria-list"></div>
+                </div>
+
+                <!-- Tier 2: Environmental -->
+                <div class="tier-section">
+                    <div class="tier-header tier-environmental">
+                        <span class="tier-badge environmental">ENVIRONMENTAL</span>
+                        <span class="tier-desc">Partially assessable from images</span>
+                    </div>
+                    <div id="tier-2-criteria" class="criteria-list"></div>
+                </div>
+
+                <!-- Tier 3: Operational -->
+                <div class="tier-section">
+                    <div class="tier-header tier-operational">
+                        <span class="tier-badge operational">OPERATIONAL</span>
+                        <span class="tier-desc">Requires on-site verification</span>
+                    </div>
+                    <div id="tier-3-criteria" class="criteria-list"></div>
+                </div>
+
+                <div class="assessment-actions">
+                    <button id="back-to-walkthrough-btn" class="action-btn secondary">Back to Walkthrough</button>
+                    <button id="download-report-btn" class="action-btn secondary">Download Report</button>
+                    <button id="show-verdict-btn" class="action-btn primary">Show Verdict</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verdict Panel -->
+    <div id="verdict-panel" class="hidden">
+        <div class="verdict-content">
+            <div id="verdict-icon"></div>
+            <h2 id="verdict-title"></h2>
+            <p id="verdict-message"></p>
+            <div class="verdict-actions">
+                <button id="try-other-site" class="verdict-btn primary">Try Other Site</button>
+                <button id="back-to-menu" class="verdict-btn secondary">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

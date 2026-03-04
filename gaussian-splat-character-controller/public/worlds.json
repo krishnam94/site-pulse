@@ -1,0 +1,130 @@
+{
+  "sites": [
+    {
+      "id": "wide",
+      "name": "Site A - Village Hall",
+      "description": "Spacious village hall with good natural lighting",
+      "thumbnail": "https://cdn.marble.worldlabs.ai/eb377e14-531c-4bc7-b8c1-5d9cf0ebf826/ce18c10d-0ff9-4783-a8e9-a609b9ca0982_dust_mpi/thumbnail.webp",
+      "sourceImages": [
+        "/source_images/wide_classroom.png"
+      ],
+      "splat": {
+        "url": "https://cdn.marble.worldlabs.ai/eb377e14-531c-4bc7-b8c1-5d9cf0ebf826/dbf40382-463f-4324-86d4-4b9c8a2d7ddd_ceramic.spz",
+        "scale": 5,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": 0,
+        "rotationX": 3.14159
+      },
+      "collider": null,
+      "spawn": {
+        "position": [
+          0,
+          -3,
+          0
+        ]
+      },
+      "whoCompliance": {
+        "floorSpace": {
+          "passed": true,
+          "note": "Adequate spacing between beds"
+        },
+        "aisleWidth": {
+          "passed": true,
+          "note": "Wide central aisle for stretchers"
+        },
+        "lighting": {
+          "passed": true,
+          "note": "Large windows, good natural light"
+        },
+        "patientFlow": {
+          "passed": true,
+          "note": "Clear intake and treatment zones"
+        },
+        "emergencyAccess": {
+          "passed": true,
+          "note": "Unobstructed paths to exits"
+        }
+      },
+      "verdict": "APPROVED",
+      "verdictMessage": "Site meets WHO field clinic standards"
+    },
+    {
+      "id": "narrow",
+      "name": "Site B - Village Classroom",
+      "description": "Narrow classroom with limited space and lighting",
+      "thumbnail": "https://cdn.marble.worldlabs.ai/7af42dc6-21ee-4292-951e-b144650ce7a7/a6677337-713f-4620-b7b3-30dc38ccc943_dust_mpi/thumbnail.webp",
+      "sourceImages": [
+        "/source_images/narrow_classroom.png"
+      ],
+      "splat": {
+        "url": "https://cdn.marble.worldlabs.ai/7af42dc6-21ee-4292-951e-b144650ce7a7/794c7a0e-a621-4c87-aa69-dcf910f8116a_ceramic.spz",
+        "scale": 5,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": 0,
+        "rotationX": 3.14159
+      },
+      "collider": null,
+      "spawn": {
+        "position": [
+          0,
+          -3,
+          0
+        ]
+      },
+      "whoCompliance": {
+        "floorSpace": {
+          "passed": false,
+          "note": "Beds too close together"
+        },
+        "aisleWidth": {
+          "passed": false,
+          "note": "Narrow aisles, stretcher access limited"
+        },
+        "lighting": {
+          "passed": false,
+          "note": "Small windows, insufficient light"
+        },
+        "patientFlow": {
+          "passed": false,
+          "note": "No clear separation of areas"
+        },
+        "emergencyAccess": {
+          "passed": false,
+          "note": "Crowded exit path"
+        }
+      },
+      "verdict": "REJECTED",
+      "verdictMessage": "Site does not meet WHO standards"
+    }
+  ],
+  "whoSpecifications": {
+    "floorSpace": {
+      "label": "Floor Space (7.5m\u00b2/bed)",
+      "requirement": "Minimum 7.5 square meters per patient bed"
+    },
+    "aisleWidth": {
+      "label": "Aisle Width (1.2m min)",
+      "requirement": "Minimum 1.2 meter wide passages for stretcher access"
+    },
+    "lighting": {
+      "label": "Natural Lighting",
+      "requirement": "Adequate natural light through windows"
+    },
+    "patientFlow": {
+      "label": "Patient Flow Zones",
+      "requirement": "Clear separation of intake, treatment, and storage areas"
+    },
+    "emergencyAccess": {
+      "label": "Emergency Access",
+      "requirement": "Unobstructed paths to emergency exits"
+    }
+  }
+}

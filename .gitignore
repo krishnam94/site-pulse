@@ -7,4 +7,12 @@ __pycache__/
 dist/
 .vercel/
 .DS_Store
+.vite/
 *.spz
+reference/
+worldlabs-api-examples/
+clinic_planner/
+*.png
+*.jpg
+*.glb
+SETUP.md
