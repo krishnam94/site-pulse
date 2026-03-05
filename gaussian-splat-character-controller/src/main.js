@@ -1192,6 +1192,14 @@ function renderAssessmentResults(data, isDemoMode = false) {
   tier2Criteria.innerHTML = ''
   tier3Criteria.innerHTML = ''
 
+  // Add accuracy disclaimer (always shown)
+  document.querySelector('.accuracy-disclaimer')?.remove()
+  const disclaimer = document.createElement('div')
+  disclaimer.className = 'accuracy-disclaimer'
+  disclaimer.textContent = 'Estimates based on AI analysis of images. Spatial measurements are approximate. On-site verification required.'
+  disclaimer.style.cssText = 'padding: 8px 12px; margin-bottom: 12px; font-size: 0.8em; color: #aaa; background: rgba(255,255,255,0.05); border-radius: 6px; border-left: 3px solid #f59e0b; text-align: center;'
+  tier1Criteria.parentElement.insertBefore(disclaimer, tier1Criteria.parentElement.firstChild)
+
   // Add demo note if applicable
   if (isDemoMode) {
     // Remove any existing demo note before inserting to avoid accumulation on re-renders
@@ -1199,7 +1207,7 @@ function renderAssessmentResults(data, isDemoMode = false) {
     const demoNote = document.createElement('div')
     demoNote.className = 'demo-note'
     demoNote.textContent = 'Pre-generated demo -- limited assessment. Upload your own photos for full 10-criterion AI assessment.'
-    tier1Criteria.parentElement.insertBefore(demoNote, tier1Criteria.parentElement.firstChild.nextSibling)
+    disclaimer.insertAdjacentElement('afterend', demoNote)
   }
 
   // Render criteria into tiers
@@ -1438,7 +1446,9 @@ function generatePDFReport() {
   y += 10
   if (y > 280) { doc.addPage(); y = 20 }
   doc.setFontSize(8)
-  doc.text('Generated using WHO EMT / MSF / Sphere / iHFG standards. AI-assisted assessment -- field verification required.', 20, y)
+  doc.text('AI-generated estimates only. 3D worlds are approximations, not reconstructions. On-site verification required before clinical deployment.', 20, y)
+  y += 4
+  doc.text('Generated using WHO EMT / MSF / Sphere / iHFG standards.', 20, y)
 
   doc.save(`clinic-assessment-${appState.currentSite?.id || 'site'}-${new Date().toISOString().split('T')[0]}.pdf`)
 }

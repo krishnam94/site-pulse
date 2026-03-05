@@ -168,6 +168,18 @@ npx vitest run --root ..
 
 Built in a weekend. The 3D generation, AI assessment pipeline, rate limiting, testing, and Vercel deployment were all done during the hackathon. The WHO standards research and assessment framework were developed to ground the AI verdicts in legitimate humanitarian guidelines.
 
+## Limitations
+
+SitePulse is a **pre-screening and triage tool**, not a replacement for on-site assessment.
+
+- **3D worlds are AI-generated approximations**, not photogrammetric reconstructions. World Labs Marble is a generative world model - it creates plausible 3D scenes from images, not precise spatial replicas.
+- **Spatial dimensions are directional estimates**, not measurements. Distances, areas, and heights inferred from generated worlds should not be treated as ground truth.
+- **All assessments require on-site verification** before any clinical deployment decision. The tool helps prioritize which sites to visit first, not which sites to skip.
+- **Tier 3 criteria (WASH proximity, accessibility) cannot be reliably assessed from images** and are flagged for field verification.
+- **Single-image input limits coverage.** Areas not visible in the source photo are hallucinated by the model - upload multiple angles for better coverage.
+
+Use SitePulse to screen 10 candidate sites from your desk and shortlist 3 for a field visit - not to approve a site without one.
+
 ## License
 
 MIT
